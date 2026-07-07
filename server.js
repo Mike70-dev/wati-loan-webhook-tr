@@ -45,11 +45,11 @@ function calculateOffer(amount, desiredMonthly) {
   if (isNaN(amount) || isNaN(desiredMonthly)) {
     return {
       success: false,
-      message: `Vielen Dank für die Rückmeldung.
+      message: `Teşekkür ederiz.
 
-Leider konnten wir Ihre Angaben nicht eindeutig verarbeiten.
+Bilgilerinizi net olarak işleyemedik.
 
-Bitte senden Sie den Kreditbetrag und die gewünschte monatliche Rate zum Beispiel so:
+Lütfen kredi tutarını ve istediğiniz aylık ödemeyi örneğin şu şekilde gönderin:
 10000 / 300`
     };
   }
@@ -57,27 +57,27 @@ Bitte senden Sie den Kreditbetrag und die gewünschte monatliche Rate zum Beispi
   if (amount < 3500) {
     return {
       success: false,
-      message: `Vielen Dank für die Rückmeldung.
+      message: `Teşekkür ederiz.
 
-Der Mindestkreditbetrag beträgt 3.500 €.`
+Asgari kredi tutarı 3.500 €'dur.`
     };
   }
 
   if (amount > 300000) {
     return {
       success: false,
-      message: `Vielen Dank für die Rückmeldung.
+      message: `Teşekkür ederiz.
 
-Der maximale Kreditbetrag beträgt 300.000 €.`
+Azami kredi tutarı 300.000 €'dur.`
     };
   }
 
   if (desiredMonthly <= 0) {
     return {
       success: false,
-      message: `Vielen Dank für die Rückmeldung.
+      message: `Teşekkür ederiz.
 
-Die monatliche Rate muss größer als 0 sein.`
+Aylık taksit 0'dan büyük olmalıdır.`
     };
   }
 
@@ -105,11 +105,11 @@ Die monatliche Rate muss größer als 0 sein.`
   if (bestYear === null || bestMonthly === null) {
     return {
       success: false,
-      message: `Vielen Dank für die Rückmeldung.
+      message: `Teşekkür ederiz.
 
-Mit der gewünschten monatlichen Rate ist für diesen Kreditbetrag innerhalb der maximalen Laufzeit leider kein Angebot möglich.
+İstenen aylık taksit ile bu kredi tutarı için azami vade içinde maalesef bir teklif mümkün değildir.
 
-Bitte teilen Sie uns gerne mit, ob eine höhere monatliche Rate oder ein geringerer Kreditbetrag für Sie infrage kommt.`
+Lütfen daha yüksek bir aylık ödeme tutarı veya daha düşük bir kredi tutarı düşünüp düşünmediğinizi bize bildirin.`
     };
   }
 
@@ -121,30 +121,28 @@ Bitte teilen Sie uns gerne mit, ob eine höhere monatliche Rate oder ein geringe
     bestYear: bestYear,
     monthlyRounded: monthlyRounded,
     amountRounded: amountRounded,
-    message: `Vielen Dank für die Rückmeldung.
+    message: `Az önce gerçekleştirdiğimiz telefon görüşmesi için teşekkür ederiz.
 
-Wir können Ihnen folgendes Angebot machen:
+Telefonda üzerinde konuştuğumuz hesaplamanın özeti aşağıdadır:
 
-Kredit über ${amountRounded} €
+Kredi tutarı: ${amountRounded} €
+Vade: ${bestYear} yıl
+Tahmini aylık taksit: ${monthlyRounded.toFixed(2)} €
 
-Laufzeit ${bestYear} Jahre
+Lütfen kontrol edip uygun bulmanız halinde bu sohbet üzerinden bize teyit edin; böylece süreci devam ettirmek için gerekli belgeleri size iletebiliriz.
 
-monatliche Rate ${monthlyRounded.toFixed(2)} €
-
-Bitte bestätigen Sie dies kurz, damit wir Ihnen die Liste der für den Antrag erforderlichen Unterlagen zusenden können.
-
-Bei Fragen melden Sie sich gerne jederzeit.`
+Sonuçlar, hafta sonları hariç, 24 saat içinde paylaşılacaktır.`
   };
 }
 
 app.get("/", (req, res) => {
   res.send(`
 <!DOCTYPE html>
-<html lang="de">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loan Reply Generator</title>
+  <title>Kredi Cevap Oluşturucu</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -153,7 +151,7 @@ app.get("/", (req, res) => {
       padding: 40px;
     }
     .container {
-      max-width: 800px;
+      max-width: 860px;
       margin: auto;
       background: white;
       padding: 24px;
@@ -199,16 +197,16 @@ app.get("/", (req, res) => {
 </head>
 <body>
   <div class="container">
-    <h1>Loan Reply Generator</h1>
-    <p>Paste client text like:</p>
-    <p><strong>10000€ monatliche Rückzahlung 300€</strong> or <strong>10.000 / 150</strong></p>
+    <h1>Kredi Cevap Oluşturucu</h1>
+    <p>Müşteri metnini yapıştırın:</p>
+    <p><strong>10000€ aylık ödeme 300€</strong> veya <strong>10.000 / 150</strong></p>
 
-    <textarea id="inputText" placeholder="Paste client message here..."></textarea>
+    <textarea id="inputText" placeholder="Müşteri mesajını buraya yapıştırın..."></textarea>
     <br>
-    <button onclick="calculate()">Calculate</button>
+    <button onclick="calculate()">Hesapla</button>
 
     <div class="output">
-      <h2>Reply Text</h2>
+      <h2>Cevap Metni</h2>
       <pre id="result"></pre>
     </div>
   </div>
@@ -226,7 +224,7 @@ app.get("/", (req, res) => {
       });
 
       const data = await response.json();
-      document.getElementById("result").textContent = data.message || "No result";
+      document.getElementById("result").textContent = data.message || "Sonuç yok";
     }
   </script>
 </body>
@@ -242,11 +240,11 @@ app.post("/manual-calculate", (req, res) => {
     if (!extracted) {
       return res.status(200).json({
         success: false,
-        message: `Vielen Dank für die Rückmeldung.
+        message: `Teşekkür ederiz.
 
-Leider konnten wir Ihre Angaben nicht eindeutig verarbeiten.
+Bilgilerinizi net olarak işleyemedik.
 
-Bitte senden Sie den Kreditbetrag und die gewünschte monatliche Rate zum Beispiel so:
+Lütfen kredi tutarını ve istediğiniz aylık ödemeyi örneğin şu şekilde gönderin:
 10000 / 300`
       });
     }
@@ -262,7 +260,7 @@ Bitte senden Sie den Kreditbetrag und die gewünschte monatliche Rate zum Beispi
   } catch (error) {
     return res.status(500).json({
       success: false,
-      message: "Interner Serverfehler."
+      message: "İç sunucu hatası."
     });
   }
 });
@@ -301,7 +299,7 @@ app.post("/calculate-loan", (req, res) => {
   } catch (error) {
     return res.status(500).json({
       success: false,
-      error_message: "Interner Serverfehler."
+      error_message: "İç sunucu hatası."
     });
   }
 });
@@ -336,7 +334,7 @@ app.post("/website-calculate", (req, res) => {
       loan_amount: "",
       best_year: "",
       monthly_rate: "",
-      error_message: "Interner Serverfehler."
+      error_message: "İç sunucu hatası."
     });
   }
 });
